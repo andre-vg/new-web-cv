@@ -1,12 +1,293 @@
 {
-  "HomePage": {
-    "title": "Hello world!"
+  "Metadata": {
+    "title": "André Gonçalves — Technology Coordinator & Frontend Engineer",
+    "description": "Technology Coordinator and Frontend Engineer based in Brasília. Multidisciplinary team leadership, frontend architecture with React, Next.js and Vue, and digital accessibility."
+  },
+  "A11y": {
+    "skip": "Skip to content",
+    "nav": "Main navigation"
   },
   "Navbar": {
     "Home": "Home",
     "About": "About",
+    "Experience": "Experience",
     "Projects": "Projects",
     "Contact": "Contact",
-    "Theme": "Theme"
+    "Theme": "Toggle theme",
+    "SwitchLanguage": "Switch to Portuguese",
+    "Language": "Português"
+  },
+  "Hero": {
+    "location": "Brasília, DF, Brazil",
+    "current": "Currently at ANATER",
+    "role": "Technology Coordinator & Frontend Engineer",
+    "intro": "I lead multidisciplinary teams and build accessible, fast, scalable web interfaces. For five years I've worked where frontend architecture, digital accessibility and public services meet.",
+    "contact": "Get in touch",
+    "portraitAlt": "Portrait of André Gonçalves",
+    "trajectory": "Career",
+    "trajectoryNote": "Five years across research, product and leadership.",
+    "present": "present",
+    "today": "today"
+  },
+  "About": {
+    "title": "About",
+    "lead": "A Technology Coordinator and Frontend Engineer, I connect technical excellence, high-performance web architecture and agile leadership.",
+    "body": [
+      "I lead multidisciplinary teams at ANATER, coordinating development, support and infrastructure nationwide. My foundation is the modern web ecosystem — React, Next.js, Vue.js and TypeScript — with a focus on performance, SEO and Core Web Vitals.",
+      "I have also worked with digital accessibility at Rybená, building a web plugin with Libras (Brazilian Sign Language) and voice in line with WCAG guidelines. I spent time in data research at Embrapa and Ibict, where I learned to turn complex databases into simple tools."
+    ],
+    "pillars": [
+      {
+        "title": "Technical leadership",
+        "text": "Managing cross-functional teams, product strategy and IT governance on large-scale projects."
+      },
+      {
+        "title": "Frontend architecture",
+        "text": "React, Next.js, Vue.js and TypeScript, focused on performance, SEO and Core Web Vitals."
+      },
+      {
+        "title": "Digital accessibility",
+        "text": "Universal, inclusive interfaces built to WCAG guidelines."
+      }
+    ]
+  },
+  "Experience": {
+    "title": "Experience",
+    "items": [
+      {
+        "org": "ANATER",
+        "fullName": "National Agency for Technical Assistance and Rural Extension",
+        "location": "Brasília, DF",
+        "start": 2025.83,
+        "end": null,
+        "roles": [
+          {
+            "title": "Technology Coordinator",
+            "period": "Nov 2025 – present",
+            "description": "I lead multidisciplinary teams and coordinate development, support and infrastructure, keeping areas integrated and delivery continuous. I led SGA and Minha ATER Digital, a hub built in partnership with MDA, DATER and EMBRAPA."
+          }
+        ],
+        "tags": [
+          "Team management",
+          "IT governance",
+          "Infrastructure"
+        ]
+      },
+      {
+        "org": "Ibict",
+        "fullName": "Brazilian Institute of Information in Science and Technology",
+        "location": "Brasília, DF",
+        "start": 2025.17,
+        "end": null,
+        "roles": [
+          {
+            "title": "Researcher",
+            "period": "Mar 2025 – present",
+            "description": "Developed the themes of the archival plugin distributed to partner organizations such as courts and ministries."
+          }
+        ],
+        "tags": [
+          "Archival science",
+          "Public sector",
+          "Web development"
+        ]
+      },
+      {
+        "org": "Rosh",
+        "fullName": "Rosh Technology and Marketing",
+        "location": "Brasília, DF",
+        "start": 2025.33,
+        "end": 2025.83,
+        "roles": [
+          {
+            "title": "Web Developer",
+            "period": "May 2025 – Nov 2025",
+            "description": "Web development for the agency's projects."
+          }
+        ],
+        "tags": [
+          "Web development"
+        ]
+      },
+      {
+        "org": "Rybená",
+        "fullName": "Rybená — Libras and Voice",
+        "location": "Brasília, DF",
+        "start": 2023.08,
+        "end": 2025.83,
+        "roles": [
+          {
+            "title": "Mid-level Web Developer",
+            "period": "Feb 2025 – Nov 2025",
+            "description": "Built features for the core product, a web accessibility plugin with Libras and voice, ensuring compliance with WCAG standards."
+          },
+          {
+            "title": "Software Development Analyst",
+            "period": "Feb 2023 – Feb 2025",
+            "description": "Worked with Vue.js and Nuxt on the migration to React and Next.js, focused on performance and SEO. Worked directly with clients to align solutions with their needs."
+          }
+        ],
+        "tags": [
+          "WCAG",
+          "Libras",
+          "Vue.js",
+          "React",
+          "Next.js"
+        ]
+      },
+      {
+        "org": "ICTS",
+        "fullName": "ICTS Group",
+        "location": "Brasília, DF",
+        "start": 2022.25,
+        "end": 2023.08,
+        "roles": [
+          {
+            "title": "Intern",
+            "period": "Apr 2022 – Feb 2023",
+            "description": "Built internal systems for organizing R&D projects, with React on the frontend, Node.js on the backend and ORMs for data access."
+          }
+        ],
+        "tags": [
+          "React",
+          "Node.js",
+          "ORM"
+        ]
+      },
+      {
+        "org": "Embrapa",
+        "fullName": "Embrapa Genetic Resources and Biotechnology",
+        "location": "Brasília, DF",
+        "start": 2021.25,
+        "end": 2022.25,
+        "roles": [
+          {
+            "title": "Intern",
+            "period": "Apr 2021 – Apr 2022",
+            "description": "Improved the management of the BioGenética database with SQL and built a Java program with Apache POI to automate presentations and Excel reports."
+          }
+        ],
+        "tags": [
+          "Java",
+          "SQL",
+          "Apache POI"
+        ]
+      }
+    ]
+  },
+  "Projects": {
+    "title": "Projects",
+    "intro": "A selection of products and systems I have worked on in recent years.",
+    "items": [
+      {
+        "name": "SGA",
+        "description": "A management system supporting technical assistance activities for family farming, led at ANATER.",
+        "tags": [
+          "Public management",
+          "Technical assistance",
+          "Family farming"
+        ]
+      },
+      {
+        "name": "Minha ATER Digital",
+        "description": "A multi-purpose hub for Brazilian farmers, built in partnership with MDA, DATER and EMBRAPA.",
+        "tags": [
+          "Digital hub",
+          "Public services",
+          "Partnership"
+        ]
+      },
+      {
+        "name": "Accessibility plugin",
+        "description": "A web plugin with Libras and voice, focused on WCAG compliance and a better browsing experience.",
+        "tags": [
+          "WCAG",
+          "Libras",
+          "Vue.js",
+          "React"
+        ]
+      },
+      {
+        "name": "Archival plugin",
+        "description": "Development of the Ibict archival plugin themes for courts and ministries.",
+        "tags": [
+          "Ibict",
+          "Archival science",
+          "Public sector"
+        ]
+      }
+    ]
+  },
+  "Skills": {
+    "title": "Skills",
+    "groups": [
+      {
+        "title": "Frameworks and languages",
+        "items": [
+          "React",
+          "Next.js",
+          "Vue.js",
+          "Nuxt.js",
+          "TypeScript",
+          "Node.js",
+          "Java",
+          "SQL"
+        ]
+      },
+      {
+        "title": "Leadership and strategy",
+        "items": [
+          "Agile methodologies",
+          "IT governance",
+          "Risk management",
+          "Stakeholder alignment",
+          "Team management"
+        ]
+      },
+      {
+        "title": "Accessibility and performance",
+        "items": [
+          "WCAG",
+          "SEO",
+          "Core Web Vitals",
+          "Web performance",
+          "Inclusive design"
+        ]
+      },
+      {
+        "title": "Infrastructure",
+        "items": [
+          "Linux",
+          "VPS",
+          "Computer networks"
+        ]
+      }
+    ]
+  },
+  "Education": {
+    "title": "Education",
+    "degree": "Computer Science",
+    "school": "UniCEUB — University Center of Brasília",
+    "period": "2019 – 2023",
+    "certificationsTitle": "Certifications",
+    "certifications": [
+      "Angular: componentization and design with Angular Material",
+      "React Native",
+      "React Native: authentication with Firebase",
+      "React with TailwindCSS: styling components",
+      "React Native: customize apps with animations"
+    ]
+  },
+  "Contact": {
+    "title": "Contact",
+    "lead": "Open to conversations about technical leadership, frontend architecture and digital accessibility.",
+    "email": "avictorg@gmail.com",
+    "linkedin": "LinkedIn",
+    "github": "GitHub",
+    "portfolio": "andrevg.com",
+    "location": "Brasília, DF, Brazil"
+  },
+  "Footer": {
+    "top": "Back to top"
   }
 }

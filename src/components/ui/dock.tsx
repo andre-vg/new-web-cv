@@ -1,14 +1,14 @@
-'use client';
+"use client";
 
 import {
   motion,
-  MotionValue,
+  type MotionValue,
   useMotionValue,
   useSpring,
   useTransform,
   type SpringOptions,
   AnimatePresence,
-} from 'motion/react';
+} from "motion/react";
 import {
   Children,
   cloneElement,
@@ -18,8 +18,8 @@ import {
   useMemo,
   useRef,
   useState,
-} from 'react';
-import { cn } from '~/lib/utils';
+} from "react";
+import { cn } from "~/lib/utils";
 
 const DOCK_HEIGHT = 128;
 const DEFAULT_MAGNIFICATION = 80;
@@ -39,6 +39,8 @@ export type DockItemProps = {
   className?: string;
   children: React.ReactNode;
   onClick?: () => void;
+  href?: string;
+  label?: string;
 };
 
 export type DockLabelProps = {
@@ -72,7 +74,7 @@ function DockProvider({ children, value }: DockProviderProps) {
 function useDock() {
   const context = useContext(DockContext);
   if (!context) {
-    throw new Error('useDock must be used within an DockProvider');
+    throw new Error("useDock must be used within an DockProvider");
   }
   return context;
 }
@@ -99,9 +101,9 @@ function Dock({
     <motion.div
       style={{
         height: height,
-        scrollbarWidth: 'none',
+        scrollbarWidth: "none",
       }}
-      className='mx-2 flex max-w-full items-end overflow-x-auto'
+      className="flex max-w-full items-end overflow-x-auto"
     >
       <motion.div
         onMouseMove={({ pageX }) => {
@@ -113,12 +115,10 @@ function Dock({
           mouseX.set(Infinity);
         }}
         className={cn(
-          'mx-auto flex w-fit gap-4 rounded-2xl bg-gray-50 px-4 dark:bg-neutral-900',
-          className
+          "border-line bg-paper/90 text-ink mx-auto flex w-fit gap-4 rounded-2xl border px-4 shadow-lg backdrop-blur",
+          className,
         )}
         style={{ height: panelHeight }}
-        role='toolbar'
-        aria-label='Application dock'
       >
         <DockProvider value={{ mouseX, spring, distance, magnification }}>
           {children}
@@ -128,7 +128,13 @@ function Dock({
   );
 }
 
-function DockItem({ children, className, onClick }: DockItemProps) {
+function DockItem({
+  children,
+  className,
+  onClick,
+  href,
+  label,
+}: DockItemProps) {
   const ref = useRef<HTMLDivElement>(null);
 
   const { distance, magnification, mouseX, spring } = useDock();
@@ -143,10 +149,18 @@ function DockItem({ children, className, onClick }: DockItemProps) {
   const widthTransform = useTransform(
     mouseDistance,
     [-distance, 0, distance],
-    [40, magnification, 40]
+    [40, magnification, 40],
   );
 
   const width = useSpring(widthTransform, spring);
+
+  const content = Children.map(children, (child) =>
+    // @ts-expect-error Dock children receive the animated width and hover state
+    cloneElement(child as React.ReactElement, { width, isHovered }),
+  );
+
+  const innerClassName =
+    "flex h-full w-full items-center justify-center rounded-full";
 
   return (
     <motion.div
@@ -157,17 +171,23 @@ function DockItem({ children, className, onClick }: DockItemProps) {
       onFocus={() => isHovered.set(1)}
       onBlur={() => isHovered.set(0)}
       className={cn(
-        'relative inline-flex items-center justify-center',
-        className
+        "relative inline-flex items-center justify-center",
+        className,
       )}
-      tabIndex={0}
-      role='button'
-      aria-haspopup='true'
-      onClick={onClick}
     >
-      {Children.map(children, (child) =>
-      // @ts-ignore
-        cloneElement(child as React.ReactElement, { width, isHovered })
+      {href ? (
+        <a href={href} aria-label={label} className={innerClassName}>
+          {content}
+        </a>
+      ) : (
+        <button
+          type="button"
+          onClick={onClick}
+          aria-label={label}
+          className={innerClassName}
+        >
+          {content}
+        </button>
       )}
     </motion.div>
   );
@@ -175,11 +195,11 @@ function DockItem({ children, className, onClick }: DockItemProps) {
 
 function DockLabel({ children, className, ...rest }: DockLabelProps) {
   const restProps = rest as Record<string, unknown>;
-  const isHovered = restProps['isHovered'] as MotionValue<number>;
+  const isHovered = restProps.isHovered as MotionValue<number>;
   const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
-    const unsubscribe = isHovered.on('change', (latest) => {
+    const unsubscribe = isHovered.on("change", (latest) => {
       setIsVisible(latest === 1);
     });
 
@@ -195,11 +215,11 @@ function DockLabel({ children, className, ...rest }: DockLabelProps) {
           exit={{ opacity: 0, y: 0 }}
           transition={{ duration: 0.2 }}
           className={cn(
-            'absolute -top-6 left-1/2 w-fit whitespace-pre rounded-md border border-gray-200 bg-gray-100 px-2 py-0.5 text-xs text-neutral-700 dark:border-neutral-900 dark:bg-neutral-800 dark:text-white',
-            className
+            "border-line bg-paper text-ink absolute -top-6 left-1/2 w-fit rounded-md border px-2 py-0.5 text-xs whitespace-pre shadow-sm",
+            className,
           )}
-          role='tooltip'
-          style={{ x: '-50%' }}
+          role="tooltip"
+          style={{ x: "-50%" }}
         >
           {children}
         </motion.div>
@@ -210,14 +230,14 @@ function DockLabel({ children, className, ...rest }: DockLabelProps) {
 
 function DockIcon({ children, className, ...rest }: DockIconProps) {
   const restProps = rest as Record<string, unknown>;
-  const width = restProps['width'] as MotionValue<number>;
+  const width = restProps.width as MotionValue<number>;
 
   const widthTransform = useTransform(width, (val) => val / 2);
 
   return (
     <motion.div
       style={{ width: widthTransform }}
-      className={cn('flex items-center justify-center', className)}
+      className={cn("flex items-center justify-center", className)}
     >
       {children}
     </motion.div>
